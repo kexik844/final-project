@@ -1,0 +1,101 @@
+
+$ python manage.py migrate --noinput
+Operations to perform:
+  Apply all migrations: admin, auth, bakery, contenttypes, sessions
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying bakery.0001_initial... OK
+  Applying sessions.0001_initial... OK
+
+$ python manage.py seed
+Предметных записей: 103 (Category: 4, Filling: 8, PickupPoint: 3, Product: 16, Order: 12, OrderItem: 24, OrderStatusHistory: 36).
+
+$ python manage.py seed
+Предметных записей: 103 (Category: 4, Filling: 8, PickupPoint: 3, Product: 16, Order: 12, OrderItem: 24, OrderStatusHistory: 36).
+
+$ python manage.py check
+System check identified no issues (0 silenced).
+
+$ python manage.py makemigrations --check --dry-run
+No changes detected
+
+$ python manage.py test -v 2
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 26 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: admin, auth, bakery, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying bakery.0001_initial... OK
+  Applying sessions.0001_initial...test_admin_blocks_deleting_sold_product (bakery.tests.AdminTests.test_admin_blocks_deleting_sold_product) ... ok
+test_admin_rejects_non_positive_price_and_preserves_product (bakery.tests.AdminTests.test_admin_rejects_non_positive_price_and_preserves_product) ... ok
+test_admin_rejects_past_date_and_does_not_create_orphan_items (bakery.tests.AdminTests.test_admin_rejects_past_date_and_does_not_create_orphan_items) ... ok
+test_admin_saves_new_order_with_line_and_logs_transition (bakery.tests.AdminTests.test_admin_saves_new_order_with_line_and_logs_transition) ... ok
+test_boundary_quantities_and_database_check (bakery.tests.ModelTests.test_boundary_quantities_and_database_check) ... ok
+test_category_and_product_name_unique_at_database_level (bakery.tests.ModelTests.test_category_and_product_name_unique_at_database_level) ... ok
+test_category_slug_unique_at_database_level (bakery.tests.ModelTests.test_category_slug_unique_at_database_level) ... ok
+test_confirmed_order_items_are_not_editable (bakery.tests.ModelTests.test_confirmed_order_items_are_not_editable) ... ok
+test_deleting_order_cascades_to_items_and_history (bakery.tests.ModelTests.test_deleting_order_cascades_to_items_and_history) ... ok
+test_disabled_pickup_point_is_rejected_for_new_order (bakery.tests.ModelTests.test_disabled_pickup_point_is_rejected_for_new_order) ... ok
+test_empty_confirmation_and_status_skip_are_rejected (bakery.tests.ModelTests.test_empty_confirmation_and_status_skip_are_rejected) ... ok
+test_historical_pickup_date_does_not_block_status_change (bakery.tests.ModelTests.test_historical_pickup_date_does_not_block_status_change) ... ok
+test_inactive_product_is_rejected_for_new_line (bakery.tests.ModelTests.test_inactive_product_is_rejected_for_new_line) ... ok
+test_item_quantity_outside_range_is_rejected (bakery.tests.ModelTests.test_item_quantity_outside_range_is_rejected) ... ok
+test_order_and_product_unique_at_database_level (bakery.tests.ModelTests.test_order_and_product_unique_at_database_level) ... ok
+test_order_status_and_history_are_saved_atomically (bakery.tests.ModelTests.test_order_status_and_history_are_saved_atomically) ... ok
+test_past_date_is_rejected_for_new_order (bakery.tests.ModelTests.test_past_date_is_rejected_for_new_order) ... ok
+test_product_price_must_be_positive (bakery.tests.ModelTests.test_product_price_must_be_positive) ... ok
+test_protect_prevents_deletion_of_objects_used_by_orders (bakery.tests.ModelTests.test_protect_prevents_deletion_of_objects_used_by_orders) ... ok
+test_related_objects_and_order_total (bakery.tests.ModelTests.test_related_objects_and_order_total) ... ok
+test_same_product_name_allowed_in_another_category (bakery.tests.ModelTests.test_same_product_name_allowed_in_another_category) ... ok
+test_saved_item_price_survives_catalog_price_change (bakery.tests.ModelTests.test_saved_item_price_survives_catalog_price_change) ... ok
+test_status_changes_are_logged_once_with_actor (bakery.tests.ModelTests.test_status_changes_are_logged_once_with_actor) ... ok
+test_orders_serialize_items_totals_and_history_in_three_queries (bakery.tests.SerializationAndSeedTests.test_orders_serialize_items_totals_and_history_in_three_queries) ... ok
+test_products_serialize_related_fields_in_two_queries (bakery.tests.SerializationAndSeedTests.test_products_serialize_related_fields_in_two_queries) ... ok
+test_seed_is_repeatable_and_creates_three_roles (bakery.tests.SerializationAndSeedTests.test_seed_is_repeatable_and_creates_three_roles) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 1.009s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).
+PRAGMA integrity_check: [('ok',)]
+PRAGMA foreign_key_check: []

@@ -1,0 +1,28 @@
+digraph Bakery {
+  graph [rankdir=LR, bgcolor="#ffffff", pad=0.25, nodesep=0.33, ranksep=0.8, fontname="DejaVu Sans", fontsize=18, label="ER-схема проекта «Заказ кондитерских изделий»", labelloc=t];
+  node [shape=Mrecord, style=filled, fillcolor="#f4f7fb", color="#647694", fontname="DejaVu Sans", fontsize=12, margin="0.14,0.10"];
+  edge [color="#52668a", fontcolor="#394d71", fontname="DejaVu Sans", fontsize=10, arrowsize=0.65];
+
+  Category [label="{Category · категория|PK id\lUNIQUE name\lUNIQUE slug\l}"];
+  Filling [label="{Filling · начинка|PK id\lUNIQUE name\lingredients\l}"];
+  Product [label="{Product · изделие|PK id\lFK category_id\lname, description\lprice, is_active\lUNIQUE (category_id, name)\l}"];
+  ProductFillings [label="{bakery_product_fillings|PK id\lFK product_id\lFK filling_id\lUNIQUE (product_id, filling_id)\l}", fillcolor="#eef8f3"];
+  PickupPoint [label="{PickupPoint · пункт выдачи|PK id\lUNIQUE name\laddress, is_active\l}"];
+  User [label="{User · учётная запись Django|PK id\lUNIQUE username\l}", fillcolor="#f5f2fb"];
+  Order [label="{Order · заказ|PK id\lFK customer_id\lFK pickup_point_id\lpickup_date, status\lnote, created_at\l}"];
+  OrderItem [label="{OrderItem · позиция заказа|PK id\lFK order_id\lFK product_id\lquantity, unit_price\lUNIQUE (order_id, product_id)\l}"];
+  History [label="{OrderStatusHistory · журнал|PK id\lFK order_id\lFK changed_by_id (NULL)\lprevious_status, status\lchanged_at\l}"];
+
+  Category -> Product [label="1 : N"];
+  Product -> ProductFillings [label="1 : N"];
+  Filling -> ProductFillings [label="1 : N"];
+  Product -> OrderItem [label="1 : N"];
+  PickupPoint -> Order [label="1 : N"];
+  User -> Order [label="покупатель 1 : N"];
+  Order -> OrderItem [label="1 : N"];
+  Order -> History [label="1 : N"];
+  User -> History [label="автор 0..1 : N", constraint=false];
+  {rank=same; Category; Filling; User; PickupPoint}
+  {rank=same; Product; Order}
+  {rank=same; ProductFillings; OrderItem; History}
+}

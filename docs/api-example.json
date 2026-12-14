@@ -1,0 +1,68 @@
+{
+  "product": {
+    "id": 1,
+    "name": "Медовик",
+    "description": "Медовые коржи и мягкий творожный крем. Вес 1 кг.",
+    "category": {
+      "id": 1,
+      "name": "Торты",
+      "slug": "cakes"
+    },
+    "fillings": [
+      {
+        "id": 8,
+        "name": "Творожный крем",
+        "ingredients": "Творожный сыр, сливки, сахарная пудра"
+      }
+    ],
+    "price": "1850.00",
+    "is_active": true
+  },
+  "order": {
+    "id": 2,
+    "customer": "bakery_ilya",
+    "pickup_point": {
+      "id": 2,
+      "name": "Юность",
+      "address": "Альметьевск, ул. Белоглазова, 38",
+      "is_active": true
+    },
+    "pickup_date": "2026-12-15",
+    "status": "confirmed",
+    "note": "Демо-заказ 02. Самовывоз.",
+    "created_at": "2026-12-14T09:44:44.456890+03:00",
+    "items": [
+      {
+        "id": 3,
+        "product": 2,
+        "product_name": "Шоколадная вишня",
+        "quantity": 1,
+        "unit_price": "2250.00",
+        "subtotal": "2250.00"
+      },
+      {
+        "id": 4,
+        "product": 8,
+        "product_name": "Брауни с карамелью",
+        "quantity": 2,
+        "unit_price": "240.00",
+        "subtotal": "480.00"
+      }
+    ],
+    "status_history": [
+      {
+        "previous_status": "",
+        "status": "new",
+        "changed_by": "bakery_ilya",
+        "changed_at": "2026-12-14T09:44:44.457172+03:00"
+      },
+      {
+        "previous_status": "new",
+        "status": "confirmed",
+        "changed_by": "bakery_manager",
+        "changed_at": "2026-12-14T09:44:44.463745+03:00"
+      }
+    ],
+    "total": "2730.00"
+  }
+}
